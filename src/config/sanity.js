@@ -1,24 +1,22 @@
 import { createClient } from '@sanity/client';
 import { createImageUrlBuilder } from '@sanity/image-url';
 
+// AKASH EXPRESS portfolio: external CMS is disabled on purpose.
+// All site content (projects, studio, highlights) comes from local data
+// files in this repository, so nothing is fetched from a third-party CMS.
+// The placeholder project id below is what useSanityData checks to stay offline.
 export const sanityClient = createClient({
-    projectId: 'kv5wjjmj', // Zostanie uzupełnione po utworzeniu projektu w Sanity
+    projectId: 'YOUR_PROJECT_ID',
     dataset: 'production',
-    useCdn: true, // `false` dla środowiska dev, `true` dla produkcji żeby było szybciej
-    apiVersion: '2024-03-01', // aktualna data API
+    useCdn: true,
+    apiVersion: '2024-03-01',
 });
 
 const builder = createImageUrlBuilder(sanityClient);
 
-// Funkcja pomocnicza do generowania adresów URL obrazków z Sanity
 export const urlFor = (source) => builder.image(source);
 
-// Funkcja pomocnicza do zamiany domeny Sanity na proxy w Cloudflare
 export const getProxyUrl = (imageBuilder) => {
     if (!imageBuilder) return null;
-    const url = imageBuilder.url();
-    if (url && typeof window !== 'undefined') {
-        return url.replace('https://cdn.sanity.io', '/sanity-cdn');
-    }
-    return url;
+    return imageBuilder.url();
 };

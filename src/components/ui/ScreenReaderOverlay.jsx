@@ -26,11 +26,11 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>ITom — Creative Developer Portfolio</h1>
+                <h1>AKASH EXPRESS — Full-Stack Developer Portfolio</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
-                    <p>Welcome to ITom's interactive 3D portfolio. Click or press Enter on the doors to enter.</p>
+                    <p>Welcome to the interactive 3D portfolio of AKASH EXPRESS (Akash Kumar), a full-stack developer from Bangladesh building Android apps, web platforms, APIs and Telegram bots.</p>
                 )}
 
                 {hasEntered && !isInRoom && (
@@ -77,11 +77,11 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'about' && (
                             <div aria-label="About room content">
                                 <h3>About Me</h3>
-                                <p>This room contains my personal story, awards, journey milestones, and technology skills displayed as interactive balloons.</p>
+                                <p>This room contains my story, project highlights, journey and technology skills: Android, React, TypeScript, Python, Supabase and AI tools.</p>
                                 
                                 {awards && (
                                     <section>
-                                        <h4>My Awards</h4>
+                                        <h4>My Highlights</h4>
                                         <ul>
                                             {awards.sotd && awards.sotd.items && awards.sotd.items.map((a, i) => (
                                                 <li key={i}>{a.label} - {a.date} {a.url && <a href={a.url}>View</a>}</li>
@@ -118,7 +118,7 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'contact' && (
                             <div aria-label="Contact room content">
                                 <h3>Contact Me</h3>
-                                <p>Find my social media links displayed as floating barrels. Click to visit my profiles on LinkedIn, GitHub, and other platforms.</p>
+                                <p>Contact AKASH EXPRESS: email akashplaypoint@gmail.com, GitHub github.com/akashplaypoint-dot, Telegram @akashexpress, X @akashexpressed, website akashexpress.vercel.app, YouTube COMMENTORY BD.</p>
                             </div>
                         )}
                         {currentRoom === 'studio' && (
