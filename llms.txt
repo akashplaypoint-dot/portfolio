@@ -1,0 +1,25 @@
+# AKASH EXPRESS | Full-Stack Developer Portfolio
+> Interactive 3D portfolio of AKASH EXPRESS (Akash Kumar) — Android apps, web platforms, APIs, Telegram bots and AI projects from Bangladesh.
+
+## About
+Founder & Full-Stack Developer building Android apps, web platforms, APIs and Telegram bots. Open-source enthusiast and AI & technology explorer from Bangladesh.
+
+## Skills
+- Android, Java, React, TypeScript, JavaScript, Python, aiogram, Supabase, PostgreSQL, Telegram Bot API, APIs, AI Tools
+
+## Projects
+- [Xgram](https://github.com/akashplaypoint-dot/xgram): A third-party Telegram Android client with Reels, Music, Ghost Mode, Bangla translator, custom themes and a no-account Demo Mode. (Tech: Android, Java, Telegram API)
+- [Akash Search](https://github.com/akashplaypoint-dot/akash-search): A Telegram search bot with indexed public content, favorites, pagination and admin-managed indexing. (Tech: Python, aiogram, PostgreSQL, Docker)
+- [Temp Mail Bot](https://github.com/akashplaypoint-dot/temp-mail-telegram-bot): A Telegram temporary-email and OTP notification bot powered by the Mail.tm API. (Tech: Python, aiogram, SQLite)
+- [Galaxy War Bot](https://github.com/akashplaypoint-dot/galaxy-war-payment-bot): A Telegram payment bot for the Galaxy War game ecosystem. (Tech: Python, Telegram Bot API)
+- [Skytube Web](https://github.com/akashplaypoint-dot/skytube-web): A web front-end experiment for browsing video content in the browser. (Tech: HTML, CSS, JavaScript)
+- [Stranger Chat](https://github.com/akashplaypoint-dot): Anonymous stranger-chat and Adda social app experiments built with React, TypeScript and Supabase Realtime. (Tech: React, TypeScript, Supabase)
+- [Commentory Bd](https://t.me/akashexpress): AI-focused content creation: YouTube channel COMMENTORY BD, Facebook AI posts and Reels, and the Akash Express Telegram channel. (Tech: AI Content, YouTube, Facebook)
+
+## Contact
+- Email: akashplaypoint@gmail.com
+- GitHub: https://github.com/akashplaypoint-dot
+- Telegram: https://t.me/akashexpress
+- X: https://x.com/akashexpressed
+- Website: https://akashexpress.vercel.app
+- YouTube: COMMENTORY BD
