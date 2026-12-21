@@ -187,10 +187,10 @@ function AppContent() {
   // If the 3D scene is not ready in 12s (slow network, weak GPU, asset
   // failure), show the simple landing instead of a blank/preloader page.
   useEffect(() => {
-    if (sceneReady) return undefined;
+    if (isLoaded) return undefined;
     const t = setTimeout(() => setShowFallback(true), 12000);
     return () => clearTimeout(t);
-  }, [sceneReady]);
+  }, [isLoaded]);
 
   // Use Performance Context
   const { settings, downgradeTier, tier } = usePerformance();
@@ -265,7 +265,7 @@ function AppContent() {
             </>
           )}
 
-          {showFallback && !sceneReady && (
+          {showFallback && !isLoaded && (
             <SimpleLanding onRetry={() => window.location.reload()} />
           )}
 
