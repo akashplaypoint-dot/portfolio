@@ -1,4 +1,4 @@
-import { useState, Suspense, useEffect, useCallback, useLayoutEffect, lazy } from 'react';
+import { Component, useState, Suspense, useEffect, useCallback, useLayoutEffect, lazy } from 'react';
 import { Canvas, useThree, useFrame, useLoader } from '@react-three/fiber';
 import { Preload, useTexture, Text, PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -17,10 +17,12 @@ import posthog from 'posthog-js';
 import { loadSanityData } from './hooks/useSanityData';
 
 // Initialize PostHog
-posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
-  api_host: import.meta.env.VITE_POSTHOG_HOST,
-  person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
-});
+if (import.meta.env.VITE_POSTHOG_KEY) {
+  posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
+    api_host: import.meta.env.VITE_POSTHOG_HOST,
+    person_profiles: 'identified_only',
+  });
+}
 
 // Lazy load the heavy 3D experience
 const Experience = lazy(() => import('./components/canvas/Experience'));
@@ -130,9 +132,65 @@ function DocumentMetaBridge() {
   return null;
 }
 
+
+// --- Mobile / failure fallback: never leave a blank white page ---
+const FALLBACK_PROJECTS = [
+  ['Xgram', 'Third-party Telegram Android client with Reels, Music and Demo Mode', 'https://github.com/akashplaypoint-dot/xgram'],
+  ['Akash Search', 'Telegram search bot with indexed public content', 'https://github.com/akashplaypoint-dot/akash-search'],
+  ['Temp Mail Bot', 'Temporary email and OTP notification bot', 'https://github.com/akashplaypoint-dot/temp-mail-telegram-bot'],
+  ['Galaxy War Bot', 'Telegram payment bot', 'https://github.com/akashplaypoint-dot/galaxy-war-payment-bot'],
+  ['Skytube Web', 'Web video browsing experiment', 'https://github.com/akashplaypoint-dot/skytube-web'],
+  ['COMMENTORY BD', 'AI content on YouTube, Facebook and Telegram', 'https://t.me/akashexpress'],
+];
+
+function SimpleLanding({ onRetry }) {
+  return (
+    <div style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: 'linear-gradient(160deg,#171233,#2b1b69 55%,#0e7490)', color: '#fff', fontFamily: 'Inter, system-ui, sans-serif', padding: '32px 20px 48px', zIndex: 9999 }}>
+      <div style={{ maxWidth: 640, margin: '0 auto' }}>
+        <h1 style={{ fontSize: 40, margin: '8px 0 4px', letterSpacing: 1 }}>AKASH EXPRESS</h1>
+        <p style={{ opacity: 0.9, lineHeight: 1.6 }}>Founder &amp; Full-Stack Developer building Android apps, web platforms, APIs and Telegram bots. Open-source enthusiast and AI &amp; technology explorer from Bangladesh.</p>
+        <p style={{ opacity: 0.75, fontSize: 14 }}>The 3D experience is taking too long on this device, so here is the simple version.</p>
+        <h2 style={{ marginTop: 28 }}>Projects</h2>
+        {FALLBACK_PROJECTS.map(([name, desc, url]) => (
+          <a key={name} href={url} target="_blank" rel="noreferrer" style={{ display: 'block', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.25)', borderRadius: 14, padding: '14px 16px', marginBottom: 12, color: '#fff', textDecoration: 'none' }}>
+            <strong>{name}</strong>
+            <div style={{ opacity: 0.85, fontSize: 14, marginTop: 4 }}>{desc}</div>
+          </a>
+        ))}
+        <h2 style={{ marginTop: 28 }}>Contact</h2>
+        <p style={{ lineHeight: 2 }}>
+          <a style={{ color: '#67e8f9' }} href="https://github.com/akashplaypoint-dot">GitHub</a>{' · '}
+          <a style={{ color: '#67e8f9' }} href="https://t.me/akashexpress">Telegram @akashexpress</a>{' · '}
+          <a style={{ color: '#67e8f9' }} href="mailto:akashplaypoint@gmail.com">akashplaypoint@gmail.com</a>
+        </p>
+        <button onClick={onRetry} style={{ marginTop: 16, background: '#fff', color: '#2b1b69', border: 0, borderRadius: 999, padding: '12px 22px', fontWeight: 700, fontSize: 16 }}>Try the 3D version again</button>
+      </div>
+    </div>
+  );
+}
+
+class AppErrorBoundary extends Component {
+  constructor(props) { super(props); this.state = { failed: false }; }
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error) { console.error('Xgram portfolio error boundary:', error); }
+  render() {
+    if (this.state.failed) return <SimpleLanding onRetry={() => window.location.reload()} />;
+    return this.props.children;
+  }
+}
+
 function AppContent() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
+  const [showFallback, setShowFallback] = useState(false);
+
+  // If the 3D scene is not ready in 12s (slow network, weak GPU, asset
+  // failure), show the simple landing instead of a blank/preloader page.
+  useEffect(() => {
+    if (sceneReady) return undefined;
+    const t = setTimeout(() => setShowFallback(true), 12000);
+    return () => clearTimeout(t);
+  }, [sceneReady]);
 
   // Use Performance Context
   const { settings, downgradeTier, tier } = usePerformance();
@@ -168,7 +226,7 @@ function AppContent() {
                 alpha: false,
                 powerPreference: settings.powerPreference,
                 localClippingEnabled: true,
-                failIfMajorPerformanceCaveat: true
+                failIfMajorPerformanceCaveat: false
               }}
               dpr={settings.dpr}
               shadows={settings.shadows}
@@ -207,6 +265,10 @@ function AppContent() {
             </>
           )}
 
+          {showFallback && !sceneReady && (
+            <SimpleLanding onRetry={() => window.location.reload()} />
+          )}
+
           {/* 2D Preloader */}
           <Preloader
             ready={sceneReady}
@@ -235,7 +297,7 @@ export default function App() {
   return (
     <PerformanceProvider>
       <AchievementsProvider>
-        <AppContent />
+        <AppErrorBoundary><AppContent /></AppErrorBoundary>
       </AchievementsProvider>
     </PerformanceProvider>
   );
