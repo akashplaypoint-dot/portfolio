@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-itom",
+  "name": "akash-express-portfolio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -40,5 +40,8 @@
     "sharp": "^0.34.5",
     "vite": "^7.2.4",
     "vite-plugin-compression": "^0.5.1"
-  }
+  },
+  "author": "AKASH EXPRESS (Akash Kumar) <akashplaypoint@gmail.com>",
+  "description": "Interactive 3D portfolio of AKASH EXPRESS \u2014 Android apps, web platforms, APIs, Telegram bots and AI projects.",
+  "homepage": "https://akashexpress.vercel.app"
 }
