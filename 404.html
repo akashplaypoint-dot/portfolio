@@ -3,7 +3,6 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="preload" as="image" href="/portfolio/public/textures/paper-texture.webp" type="image/webp" fetchpriority="high" crossorigin="anonymous">
   <link rel="icon" type="image/png" href="/portfolio/public/favico.png" />
   <link rel="apple-touch-icon" href="/portfolio/public/favico.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -59,8 +58,7 @@
       border: 0 !important;
     }
   </style>
-  <script type="module" crossorigin src="/portfolio/assets/index-eWyVTLiS.js"></script>
-  <link rel="stylesheet" crossorigin href="/portfolio/assets/index-CzNgZ---.css">
+  <script type="module" crossorigin src="/portfolio/assets/index-BYN29WPx.js"></script>
 
   <script type="application/ld+json">
 {
@@ -295,18 +293,38 @@
   </noscript>
 
   <div id="root">
-    <div id="boot-loader" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#171233,#2b1b69 55%,#0e7490);color:#fff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px">
-      <div style="font-size:34px;font-weight:800;letter-spacing:2px">AKASH EXPRESS</div>
-      <div id="boot-status" style="opacity:.85">Loading portfolio…</div>
-      <div style="width:180px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:40%;border-radius:99px;background:#22d3ee;animation:boot-slide 1.2s ease-in-out infinite alternate"></div></div>
-      <style>@keyframes boot-slide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}</style>
+    <!-- Inline fast landing: visible immediately, even if the JS bundle
+         is slow or fails. React replaces this when the 3D app mounts;
+         on mobile this content (via main.jsx) is the default view. -->
+    <div id="boot-loader" style="position:fixed;inset:0;overflow-y:auto;background:linear-gradient(160deg,#171233,#2b1b69 55%,#0e7490);color:#fff;font-family:Inter,system-ui,sans-serif;padding:32px 20px 48px">
+      <div style="max-width:640px;margin:0 auto">
+        <div id="boot-status" style="display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:13px">Loading 3D experience…</div>
+        <h1 style="font-size:40px;margin:14px 0 4px;letter-spacing:1px">AKASH EXPRESS</h1>
+        <p style="opacity:.92;line-height:1.6">Founder &amp; Full-Stack Developer building Android apps, web platforms, APIs and Telegram bots. Open-source enthusiast and AI &amp; technology explorer from Bangladesh.</p>
+        <h2 style="margin-top:28px">Projects</h2>
+        <a href="https://github.com/akashplaypoint-dot/xgram" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>Xgram</strong><div style="opacity:.85;font-size:14px;margin-top:4px">Third-party Telegram Android client with Reels, Music and Demo Mode</div></a>
+        <a href="https://github.com/akashplaypoint-dot/akash-search" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>Akash Search</strong><div style="opacity:.85;font-size:14px;margin-top:4px">Telegram search bot with indexed public content</div></a>
+        <a href="https://github.com/akashplaypoint-dot/temp-mail-telegram-bot" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>Temp Mail Bot</strong><div style="opacity:.85;font-size:14px;margin-top:4px">Temporary email and OTP notification bot</div></a>
+        <a href="https://github.com/akashplaypoint-dot/galaxy-war-payment-bot" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>Galaxy War Bot</strong><div style="opacity:.85;font-size:14px;margin-top:4px">Telegram payment bot</div></a>
+        <a href="https://github.com/akashplaypoint-dot/skytube-web" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>Skytube Web</strong><div style="opacity:.85;font-size:14px;margin-top:4px">Web video browsing experiment</div></a>
+        <a href="https://t.me/akashexpress" style="display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#fff;text-decoration:none"><strong>COMMENTORY BD</strong><div style="opacity:.85;font-size:14px;margin-top:4px">AI content on YouTube, Facebook and Telegram</div></a>
+        <h2 style="margin-top:28px">Contact</h2>
+        <p style="line-height:2">
+          <a style="color:#67e8f9" href="https://github.com/akashplaypoint-dot">GitHub</a> ·
+          <a style="color:#67e8f9" href="https://t.me/akashexpress">Telegram @akashexpress</a> ·
+          <a style="color:#67e8f9" href="mailto:akashplaypoint@gmail.com">akashplaypoint@gmail.com</a>
+        </p>
+      </div>
     </div>
   </div>
   <script>
+    // Independent of the JS bundle: if the 3D app has not mounted in 8s,
+    // the inline landing above stays as the page (it already has all
+    // content) and only the status pill changes. No blank/loading-forever.
     setTimeout(function () {
       var el = document.getElementById('boot-status');
-      if (el) el.innerHTML = 'Still loading — slow connection? <a style="color:#67e8f9" href="https://github.com/akashplaypoint-dot">Visit GitHub</a> · <a style="color:#67e8f9" href="https://t.me/akashexpress">Telegram</a>';
-    }, 15000);
+      if (el) el.textContent = 'Simple version — 3D is taking too long on this connection';
+    }, 8000);
   </script>
 </body>
 
