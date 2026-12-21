@@ -3,9 +3,9 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="preload" as="image" href="/portfolio/public/textures/paper-texture.webp" type="image/webp" fetchpriority="high" crossorigin="anonymous">
-  <link rel="icon" type="image/png" href="/portfolio/public/favico.png" />
-  <link rel="apple-touch-icon" href="/portfolio/public/favico.png" />
+  <link rel="preload" as="image" href="/portfolio/textures/paper-texture.webp" type="image/webp" fetchpriority="high" crossorigin="anonymous">
+  <link rel="icon" type="image/png" href="/portfolio/favico.png" />
+  <link rel="apple-touch-icon" href="/portfolio/favico.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fafafa" />
 
@@ -59,7 +59,7 @@
       border: 0 !important;
     }
   </style>
-  <script type="module" crossorigin src="/portfolio/assets/index-qTjAVoHD.js"></script>
+  <script type="module" crossorigin src="/portfolio/assets/index-eWyVTLiS.js"></script>
   <link rel="stylesheet" crossorigin href="/portfolio/assets/index-CzNgZ---.css">
 
   <script type="application/ld+json">
@@ -294,7 +294,20 @@
     Please enable JavaScript to experience the interactive 3D portfolio of AKASH EXPRESS.
   </noscript>
 
-  <div id="root"></div>
+  <div id="root">
+    <div id="boot-loader" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#171233,#2b1b69 55%,#0e7490);color:#fff;font-family:Inter,system-ui,sans-serif;text-align:center;padding:24px">
+      <div style="font-size:34px;font-weight:800;letter-spacing:2px">AKASH EXPRESS</div>
+      <div id="boot-status" style="opacity:.85">Loading portfolio…</div>
+      <div style="width:180px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:40%;border-radius:99px;background:#22d3ee;animation:boot-slide 1.2s ease-in-out infinite alternate"></div></div>
+      <style>@keyframes boot-slide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}</style>
+    </div>
+  </div>
+  <script>
+    setTimeout(function () {
+      var el = document.getElementById('boot-status');
+      if (el) el.innerHTML = 'Still loading — slow connection? <a style="color:#67e8f9" href="https://github.com/akashplaypoint-dot">Visit GitHub</a> · <a style="color:#67e8f9" href="https://t.me/akashexpress">Telegram</a>';
+    }, 15000);
+  </script>
 </body>
 
 </html>
