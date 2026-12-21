@@ -266,14 +266,14 @@ export const STUDIO_TEXTURES = [
     '/textures/studio/phone_side.webp',
     '/textures/studio/phone_side_painted.webp',
     // Custom content front textures
-    '/textures/studio/monitorfront_postnafbdoublewinner.webp',
-    '/textures/studio/monitorfront_postnafbdoublewinner_painted.webp',
-    '/textures/studio/phonefront_followmeontiktok.webp',
-    '/textures/studio/phonefront_followmeontiktok_painted.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec.webp',
-    '/textures/studio/tvfront_filmikedytowaniezdjec_painted.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego.webp',
-    '/textures/studio/tvfront_filmikprojektdlamultiego_painted.webp',
+    '/textures/studio/monitor_front.webp',
+    '/textures/studio/monitor_front_painted.webp',
+    '/textures/studio/phone_front.webp',
+    '/textures/studio/phone_front_painted.webp',
+    '/textures/studio/tv_front.webp',
+    '/textures/studio/tv_front_painted.webp',
+    '/textures/studio/tv_front.webp',
+    '/textures/studio/tv_front_painted.webp',
 ];
 
 // ============================================
