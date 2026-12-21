@@ -352,7 +352,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                TOMASZ SZMAJDA
+                AKASH EXPRESS
             </Text>
 
             {/* Subtitle - Brand (spreads right) */}
@@ -365,7 +365,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/CabinSketch-Regular.ttf"
             >
-                (ITOM)
+                (AKASH KUMAR)
             </Text>
 
             {/* Avatar on cloud - floating + spreads up-left */}
@@ -390,7 +390,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                "Crafting digital experiences
+                "Building Android apps, bots
             </Text>
 
             {/* Motto - Line 2 (spreads left) */}
@@ -404,7 +404,7 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
                 font="/fonts/CabinSketch-Regular.ttf"
                 fontStyle="italic"
             >
-                that push creative boundaries"
+                and AI-powered platforms"
             </Text>
         </group>
     );
@@ -415,58 +415,48 @@ const IntroMilestone = ({ z, scrollProgressRef }) => {
  */
 const AWARDS_DATA = {
     featured: {
-        id: 'award-featured',
+        id: 'highlight-featured',
         layout: 'certificate_grid',
-        title: 'Featured Projects Collection',
+        title: 'Featured Work',
         items: [
-            { label: 'Featured - Awwwards', date: 'May 2025', image: '/textures/about/FEATURED.webp', url: 'https://awwwards.com' },
-            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: '/textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
-            { label: 'Featured - The FWA', date: 'July 2025', image: '/textures/about/FEATURED.webp', url: 'https://thefwa.com' },
-            { label: 'Featured - Behance', date: 'August 2025', image: '/textures/about/FEATURED.webp', url: 'https://behance.net' },
+            { label: 'Xgram — Telegram Client', date: 'Android', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/xgram' },
+            { label: 'Akash Search Bot', date: 'Telegram Bot', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/akash-search' },
+            { label: 'COMMENTORY BD', date: 'YouTube', image: '/textures/about/button.webp', url: 'https://t.me/akashexpress' },
         ],
-        platformConfig: {
-            label: 'HONOR',
-            color: '#1a1a1a',
-            icon: '⭐'
-        }
+        platformConfig: { label: 'FEATURED', color: '#1a1a1a', icon: '⭐' }
     },
     sotd: {
-        id: 'award-sotd',
+        id: 'highlight-apps',
         layout: 'certificate_grid',
-        title: 'Site of the Day Awards',
+        title: 'Apps & Platforms',
         items: [
-            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: '/textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
-            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
-            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
-            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
+            { label: 'Xgram — Reels, Music, Ghost Mode', date: 'Android App', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/xgram' },
+            { label: 'Stranger Chat / Adda', date: 'React + Supabase', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot' },
+            { label: 'SkyTube Web', date: 'Web', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/skytube-web' },
         ],
-        platformConfig: {
-            label: 'AWARD',
-            color: '#1a1a1a',
-            icon: '🏆'
-        }
+        platformConfig: { label: 'APPS', color: '#1a1a1a', icon: '📱' }
     },
     sotm: {
-        id: 'award-sotm',
+        id: 'highlight-bots',
         layout: 'certificate_grid',
-        title: 'Site of the Month Awards',
-        items: [],
-        platformConfig: {
-            label: 'AWARD',
-            color: '#1a1a1a',
-            icon: '📅'
-        }
+        title: 'Telegram Bots & APIs',
+        items: [
+            { label: 'Akash Search', date: 'Search Bot', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/akash-search' },
+            { label: 'Temp Mail + OTP Bot', date: 'Mail.tm API', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/temp-mail-telegram-bot' },
+            { label: 'Galaxy War Payment Bot', date: 'Payments', image: '/textures/about/button.webp', url: 'https://github.com/akashplaypoint-dot/galaxy-war-payment-bot' },
+        ],
+        platformConfig: { label: 'BOTS', color: '#1a1a1a', icon: '🤖' }
     },
     other: {
-        id: 'award-other',
+        id: 'highlight-content',
         layout: 'certificate_grid',
-        title: 'Other Awards',
-        items: [],
-        platformConfig: {
-            label: 'PRESTIGE',
-            color: '#1a1a1a',
-            icon: '👑'
-        }
+        title: 'Content & Community',
+        items: [
+            { label: 'COMMENTORY BD — YouTube', date: 'Video Content', image: '/textures/about/button.webp', url: 'https://t.me/akashexpress' },
+            { label: 'Akash Express — Telegram', date: '@akashexpress', image: '/textures/about/button.webp', url: 'https://t.me/akashexpress' },
+            { label: 'Facebook AI Posts & Reels', date: 'AI Content', image: '/textures/about/button.webp', url: 'https://akashexpress.vercel.app' },
+        ],
+        platformConfig: { label: 'CONTENT', color: '#1a1a1a', icon: '🎬' }
     }
 };
 
@@ -624,7 +614,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                 anchorY="middle"
                 font="/fonts/RubikScribble-Regular.ttf"
             >
-                AWARDS
+                HIGHLIGHTS
             </Text>
 
             {/* === SOTD (behind SOTY, rendered second) === */}
@@ -673,7 +663,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTD
+                    APPS
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -734,7 +724,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    SOTM
+                    BOTS
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -794,7 +784,7 @@ const AwardsMilestone = ({ z, scrollProgressRef }) => {
                     anchorY="middle"
                     font="/fonts/CabinSketch-Bold.ttf"
                 >
-                    OTHER
+                    CONTENT
                 </Text>
                 {/* AWARD COUNT */}
                 <Text
@@ -977,19 +967,19 @@ const JourneyMilestone = ({ z, scrollProgressRef }) => {
 const BALLOON_CONFIG = [
     // Large balloons (main skills) - front and center
     { texture: '/textures/about/reactduzybalon.webp', paintedTexture: '/textures/about/reactduzybalon_painted.webp', label: 'React', size: 'large', x: -2.5, y: 2, z: 0.3, phase: 0 },
-    { texture: '/textures/about/threejsduzybalon.webp', paintedTexture: '/textures/about/threejsduzybalon_painted.webp', label: 'Three.js', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
-    { texture: '/textures/about/GSAPduzybalon.webp', paintedTexture: '/textures/about/GSAPduzybalon_painted.webp', label: 'GSAP', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
+    { texture: '/textures/about/threejsduzybalon.webp', paintedTexture: '/textures/about/threejsduzybalon_painted.webp', label: 'Android', size: 'large', x: 2.5, y: 2.5, z: 0.2, phase: 1.5 },
+    { texture: '/textures/about/GSAPduzybalon.webp', paintedTexture: '/textures/about/GSAPduzybalon_painted.webp', label: 'Python', size: 'large', x: 0, y: 3, z: 0.5, phase: 3 },
 
     // Medium balloons - scattered around
     { texture: '/textures/about/JSSREDNIBALON.webp', paintedTexture: '/textures/about/JSSREDNIBALON_painted.webp', label: 'JavaScript', size: 'medium', x: -4, y: 1, z: -0.3, phase: 0.8 },
     { texture: '/textures/about/csssrednibalon.webp', paintedTexture: '/textures/about/csssrednibalon_painted.webp', label: 'CSS', size: 'medium', x: 4, y: 1.5, z: -0.2, phase: 2.2 },
-    { texture: '/textures/about/nextjssrednibalon.webp', paintedTexture: '/textures/about/nextjssrednibalon_painted.webp', label: 'Next.js', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
+    { texture: '/textures/about/nextjssrednibalon.webp', paintedTexture: '/textures/about/nextjssrednibalon_painted.webp', label: 'TypeScript', size: 'medium', x: 0, y: 0.5, z: -0.4, phase: 4 },
 
     // Small balloons - background accents
     { texture: '/textures/about/htmlmalybalon.webp', paintedTexture: '/textures/about/htmlmalybalon_painted.webp', label: 'HTML', size: 'small', x: -5.5, y: 2.5, z: -0.8, phase: 1.2 },
     { texture: '/textures/about/gitmalybalon.webp', paintedTexture: '/textures/about/gitmalybalon_painted.webp', label: 'Git', size: 'small', x: 5.5, y: 3, z: -0.7, phase: 2.8 },
-    { texture: '/textures/about/figmamalybalon.webp', paintedTexture: '/textures/about/figmamalybalon_painted.webp', label: 'Figma', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
-    { texture: '/textures/about/firebasemalybalon.webp', paintedTexture: '/textures/about/firebasemalybalon_painted.webp', label: 'Firebase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
+    { texture: '/textures/about/figmamalybalon.webp', paintedTexture: '/textures/about/figmamalybalon_painted.webp', label: 'AI Tools', size: 'small', x: -3, y: 4.5, z: -0.5, phase: 3.5 },
+    { texture: '/textures/about/firebasemalybalon.webp', paintedTexture: '/textures/about/firebasemalybalon_painted.webp', label: 'Supabase', size: 'small', x: 3.5, y: 4, z: -0.6, phase: 4.5 },
 ];
 
 // Size multipliers for balloon categories
